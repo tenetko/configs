@@ -138,6 +138,7 @@
       - mycli
       - neovim
       - ncdu
+      - nmap
       - pavucontrol
       - pgcli
       - pipx
