@@ -147,8 +147,10 @@ disabled = false
 symbol = "☸"
 style = "bg:sapphire"
 contexts =[
-  { context_pattern = "lizachu.*",  style = "bg:sapphire fg:#965320" },
+  { context_pattern = "li.*",  style = "bg:sapphire fg:#965320" },
   { context_pattern = "minikube.*", style = "bg:sapphire fg:#0f6e00" },
+  { context_pattern = "mp-us-east-2.*", style = "bg:#DA0000 fg:white" },
+  { context_pattern = "dp-ap-south-1.*", style = "bg:sapphire fg:#f2ecda" },
 ]
 
 format = '[ $symbol $context( \($namespace\)) ]($style)'

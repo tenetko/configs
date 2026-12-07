@@ -82,7 +82,8 @@ alias yz='yazi'
 # -- Environment
 export VISUAL='nvim'
 export EDITOR='nvim'
-export KUBECONFIG="$HOME/.kube/config:$HOME/.kube/minikube-config"
+export KUBECONFIG="$HOME/.kube/config${KUBECONFIG_EXTRA:+}$(
+  find "$HOME/.kube/configs" -type f -name '*.yaml' 2>/dev/null | sort | sed 's/^/:/' | tr -d '\n')"
 
 # -- Pyenv
 export PYENV_ROOT="$HOME/.pyenv"
