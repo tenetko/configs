@@ -1,0 +1,29 @@
+---
+- name: install Google Cloud CLI
+  hosts: new_installation
+  become: yes
+
+  tasks:
+    - name: import Google Cloud package signing key
+      ansible.builtin.rpm_key:
+        key: https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+        state: present
+
+    - name: add Google Cloud CLI repository
+      ansible.builtin.yum_repository:
+        name: google-cloud-cli
+        description: Google Cloud CLI
+        baseurl: https://packages.cloud.google.com/yum/repos/cloud-sdk-el9-x86_64
+        gpgcheck: true
+        repo_gpgcheck: false
+        gpgkey: https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+        includepkgs:
+          - google-cloud-cli
+          - google-cloud-cli-gke-gcloud-auth-plugin
+
+    - name: install gcloud
+      ansible.builtin.dnf5:
+        name:
+          - libxcrypt-compat
+          - google-cloud-cli
+        state: present

@@ -1,0 +1,44 @@
+- name: install kubelogin (kubectl oidc-login plugin)
+  hosts: new_installation
+  become: true
+  vars:
+    kubelogin_version: v1.36.4
+    kubelogin_asset: "kubelogin_linux_amd64.zip"
+    kubelogin_url: "https://github.com/int128/kubelogin/releases/download/{{ kubelogin_version }}/{{ kubelogin_asset }}"
+    kubelogin_dir: "/opt/kubelogin/{{ kubelogin_version }}"
+  tasks:
+    - name: ensure unzip is installed
+      ansible.builtin.dnf:
+        name: unzip
+        state: present
+
+    - name: create versioned install directory
+      ansible.builtin.file:
+        path: "{{ kubelogin_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: download kubelogin release (checksum-verified)
+      ansible.builtin.get_url:
+        url: "{{ kubelogin_url }}"
+        dest: "{{ kubelogin_dir }}/{{ kubelogin_asset }}"
+        checksum: "sha256:{{ kubelogin_url }}.sha256"
+        mode: "0644"
+
+    - name: extract the binary
+      ansible.builtin.unarchive:
+        src: "{{ kubelogin_dir }}/{{ kubelogin_asset }}"
+        dest: "{{ kubelogin_dir }}"
+        remote_src: true
+        include: [kubelogin]
+        creates: "{{ kubelogin_dir }}/kubelogin"
+
+    - name: link it onto PATH under both names
+      ansible.builtin.file:
+        src: "{{ kubelogin_dir }}/kubelogin"
+        dest: "/usr/local/bin/{{ item }}"
+        state: link
+        force: true
+      loop:
+        - kubectl-oidc_login
+        - kubelogin

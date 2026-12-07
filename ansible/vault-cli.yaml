@@ -1,0 +1,31 @@
+---
+- name: install Vault CLI
+  hosts: new_installation
+
+  tasks:
+    - name: download Vault {{ vault_version }}
+      ansible.builtin.get_url:
+        url: "https://releases.hashicorp.com/vault/{{ vault_version }}/vault_{{ vault_version }}_linux_amd64.zip"
+        dest: "/tmp/vault_{{ vault_version }}.zip"
+        checksum: "sha256:https://releases.hashicorp.com/vault/{{ vault_version }}/vault_{{ vault_version }}_SHA256SUMS"
+        mode: "0644"
+
+    - name: create Vault {{ vault_version }} directory
+      ansible.builtin.file:
+        path: "{{ go_tools_root }}/vault-{{ vault_version }}"
+        state: directory
+        mode: "0755"
+
+    - name: unpack Vault {{ vault_version }}
+      ansible.builtin.unarchive:
+        src: "/tmp/vault_{{ vault_version }}.zip"
+        dest: "{{ go_tools_root }}/vault-{{ vault_version }}"
+        remote_src: true
+        creates: "{{ go_tools_root }}/vault-{{ vault_version }}/vault"
+
+    - name: link Vault into {{ go_bin_dir }}
+      ansible.builtin.file:
+        src: "{{ go_tools_root }}/vault-{{ vault_version }}/vault"
+        dest: "{{ go_bin_dir }}/vault"
+        state: link
+        force: true

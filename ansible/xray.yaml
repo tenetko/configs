@@ -11,7 +11,7 @@
 
     - name: run Xray installation script
       ansible.builtin.shell:
-        cmd: bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
+        cmd: bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install --version 25.10.15
         creates: /usr/local/bin/xray
       when: not xray.stat.exists
 

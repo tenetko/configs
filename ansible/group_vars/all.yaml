@@ -56,3 +56,7 @@ go_sqlcmd_root: "{{ ansible_facts['env']['HOME'] }}/.local/share/go-sqlcmd"
 usql_version: "0.21.6"
 usql_sha256: "b3046140f8f2add0e2afaaa595b824d445e933d400a00d50a1c038760d4ce13c"
 usql_root: "{{ ansible_facts['env']['HOME'] }}/.local/share/usql"
+
+
+# match your server: `vault status` shows its version
+vault_version: "1.21.0"

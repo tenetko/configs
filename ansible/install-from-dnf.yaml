@@ -108,16 +108,19 @@
       - adwaita-icon-theme
       - ansible
       - aria2
+      - awscli2
       - bat
       - bind-utils
       - brightnessctl
       - calibre
+      - chromium
       - dictd-server
       - dunst
       - fd-find
       - ffmpegthumbnailer
       - fuse-zip
       - fzf
+      - gh
       - git
       - git-delta
       - glances
