@@ -3,3 +3,4 @@
 -- Add any additional options here
 
 vim.opt.spell = false
+vim.g.root_spec = { "cwd" }
