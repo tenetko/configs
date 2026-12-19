@@ -67,11 +67,10 @@
       ansible.builtin.command:
         cmd: "{{ go_exe }} install {{ item.module }}@{{ item.version }}"
         creates: "{{ go_tools_prefix }}/{{ item.name }}-{{ item.version }}/{{ item.name }}"
-      environment: "{{ combine({
-        'GOBIN': go_tools_prefix ~ '/' ~ item.name ~ '-' ~ item.version,
-        'GOTOOLCHAIN': 'local',
-        'PATH': go_root ~ '/bin:' ~ ansible_facts['env']['PATH'],
-        }) }}"
+      environment:
+        GOBIN: "{{ go_tools_prefix }}/{{ item.name }}-{{ item.version }}"
+        GOTOOLCHAIN: local
+        PATH: "{{ go_root }}/bin:{{ ansible_facts['env']['PATH'] }}"
       loop: "{{ go_tools }}"
       loop_control:
         label: "{{ item.name }}@{{ item.version }}"
@@ -110,8 +109,7 @@
 
     - name: download golangci-lint {{ golangci_lint_version }}
       ansible.builtin.get_url:
-        url: |
-          https://github.com/golangci/golangci-lint/releases/download/v{{ golangci_lint_version }}/golangci-lint-{{ golangci_lint_version }}-linux-amd64.tar.gz
+        url: "https://github.com/golangci/golangci-lint/releases/download/v{{ golangci_lint_version }}/golangci-lint-{{ golangci_lint_version }}-linux-amd64.tar.gz"
         dest: "/tmp/golangci-lint-{{ golangci_lint_version }}.tar.gz"
         checksum: "sha256:{{ golangci_lint_sha256 }}"
         mode: "0644"
